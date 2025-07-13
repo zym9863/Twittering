@@ -1,31 +1,71 @@
 .bottle-list {
-  max-width: 600px;
+  max-width: 700px;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 3rem 1.5rem;
+  position: relative;
 }
 
 .bottle-list-header {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 3rem;
+  position: relative;
+  padding-bottom: 2rem;
+}
+
+.bottle-list-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #667eea, transparent);
+  border-radius: 2px;
 }
 
 .bottle-list-header h2 {
   color: #333;
-  font-size: 1.8rem;
-  font-weight: 400;
-  margin: 0 0 0.5rem 0;
+  font-size: 2rem;
+  font-weight: 300;
+  margin: 0 0 0.8rem 0;
+  letter-spacing: 0.5px;
 }
 
 .bottle-list-header p {
   color: #666;
-  font-size: 1rem;
+  font-size: 1.1rem;
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.6;
+  max-width: 500px;
+  margin: 0 auto;
 }
 
 .bottles-container {
   display: flex;
   flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+}
+
+.bottles-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+.bottles-container::before {
+  content: '';
+  position: absolute;
+  left: 30px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(102, 126, 234, 0.1) 20%, 
+    rgba(102, 126, 234, 0.1) 80%, 
+    transparent 100%);
+  z-index: 0;
 }
 
 /* 空状态样式 */
@@ -38,9 +78,28 @@
 
 .empty-ocean {
   position: relative;
-  height: 100px;
+  height: 150px;
   margin-bottom: 2rem;
   overflow: hidden;
+}
+
+.empty-ocean::before {
+  content: '🏝️';
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  animation: floatIsland 6s ease-in-out infinite;
+}
+
+@keyframes floatIsland {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-10px);
+  }
 }
 
 .wave {
@@ -93,15 +152,27 @@
 /* 响应式设计 */
 @media (max-width: 768px) {
   .bottle-list {
-    padding: 1rem;
+    padding: 1.5rem 1rem;
+  }
+
+  .bottle-list-header {
+    margin-bottom: 2rem;
   }
 
   .bottle-list-header h2 {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
   }
 
   .bottle-list-header p {
-    font-size: 0.9rem;
+    font-size: 1rem;
+  }
+
+  .bottles-container {
+    gap: 1rem;
+  }
+
+  .bottles-container::before {
+    left: 20px;
   }
 
   .bottle-list-empty {

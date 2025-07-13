@@ -1,12 +1,46 @@
 .bottle-item {
-  background: white;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-radius: 16px;
   padding: 1.5rem;
   margin-bottom: 1rem;
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 
+    0 2px 20px rgba(0, 0, 0, 0.08),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   animation: fadeInUp 0.6s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.bottle-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(102, 126, 234, 0.08) 0%, transparent 70%);
+  transform: translate(40px, -40px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.bottle-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.1) 50%, 
+    transparent 100%);
+  pointer-events: none;
+}
+
+.bottle-item:hover::before {
+  opacity: 1;
 }
 
 @keyframes fadeInUp {
@@ -21,8 +55,9 @@
 }
 
 .bottle-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  border-color: rgba(102, 126, 234, 0.2);
 }
 
 .bottle-content {
@@ -36,6 +71,8 @@
   font-size: 1rem;
   word-wrap: break-word;
   white-space: pre-wrap;
+  position: relative;
+  z-index: 1;
 }
 
 .bottle-footer {
@@ -65,16 +102,29 @@
   border-radius: 20px;
   padding: 0.5rem 1rem;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   position: relative;
   overflow: hidden;
   color: #333;
   font-size: 0.9rem;
 }
 
+.light-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
 .light-button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(255, 234, 167, 0.4);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 234, 167, 0.5);
+}
+
+.light-button:hover:not(:disabled)::after {
+  opacity: 1;
 }
 
 .light-button:disabled {
@@ -87,12 +137,14 @@
 }
 
 .light-button.lighting {
-  animation: pulse 0.6s ease-in-out;
+  animation: pulse 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
 @keyframes pulse {
   0% { transform: scale(1); }
-  50% { transform: scale(1.1); }
+  40% { transform: scale(1.2); }
+  60% { transform: scale(0.95); }
+  80% { transform: scale(1.05); }
   100% { transform: scale(1); }
 }
 

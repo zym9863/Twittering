@@ -118,6 +118,14 @@ function App() {
 
   return (
     <div className="app">
+      <div className="floating-bubbles">
+        <div className="bubble"></div>
+        <div className="bubble"></div>
+        <div className="bubble"></div>
+        <div className="bubble"></div>
+        <div className="bubble"></div>
+      </div>
+      
       <Header
         onCreateClick={() => setIsCreating(!isCreating)}
         isCreating={isCreating}
@@ -142,6 +150,12 @@ function App() {
           onClose={() => setToast(null)}
         />
       )}
+      
+      <div className="ocean-waves">
+        <div className="ocean-wave"></div>
+        <div className="ocean-wave"></div>
+        <div className="ocean-wave"></div>
+      </div>
     </div>
   );
 }
