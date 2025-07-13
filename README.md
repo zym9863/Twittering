@@ -1,69 +1,70 @@
-# React + TypeScript + Vite
+# 呢喃 (Twittering)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+一个温柔的情绪分享平台，让每一份不敢说出口的情感都能被看见和理解。
 
-Currently, two official plugins are available:
+## ✨ 核心功能
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 🍃 情绪漂流瓶 (Emotional Drifting Bottle)
+- 用户可以像写日记或投递漂流瓶一样，将自己不敢说出口的暗恋、心酸、困惑或任何复杂情绪匿名写下来
+- 这些"瓶子"会汇入一个公共的"海洋"中，发布者的身份将永久匿名
+- 为用户提供了一个纯粹的情绪宣泄出口
 
-## Expanding the ESLint configuration
+### 🌟 借光与回响 (Borrowing Light & Echoes)
+- 当用户浏览他人的"情绪漂流瓶"时，不能直接进行文字评论
+- 用户可以点击"借光"按钮，为这条心事增加一缕微光
+- 代表"我看到了"、"我理解"的无声共鸣
+- 让发布者感到自己的情绪被看见和理解，却又不必承受直接社交的压力
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠️ 技术栈
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **前端框架**: React 19 + TypeScript
+- **构建工具**: Vite
+- **包管理器**: pnpm
+- **样式**: CSS3 (原生CSS，支持响应式设计)
+- **数据存储**: localStorage (本地存储)
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## 🚀 快速开始
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 安装依赖
+```bash
+pnpm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 启动开发服务器
+```bash
+pnpm dev
 ```
+
+### 构建生产版本
+```bash
+pnpm build
+```
+
+### 预览生产版本
+```bash
+pnpm preview
+```
+
+## 🎨 设计特色
+
+- **温暖的视觉设计**: 使用渐变色彩营造温柔的氛围
+- **优雅的动画效果**: 淡入、滑动等动画提升用户体验
+- **响应式布局**: 完美适配桌面端和移动端
+- **无障碍设计**: 考虑了键盘导航和屏幕阅读器支持
+
+## 📱 功能演示
+
+1. **投递漂流瓶**: 点击"投递漂流瓶"按钮，在弹出的表单中写下你的情绪
+2. **浏览海洋**: 在主页面滚动浏览其他人投递的情绪漂流瓶
+3. **借光互动**: 点击漂流瓶下方的"✨"按钮为他人的情绪借光
+4. **数据持久化**: 所有数据保存在本地，刷新页面不会丢失
+
+## 🔒 隐私保护
+
+- 完全匿名：没有用户注册和登录系统
+- 本地存储：所有数据仅保存在用户本地浏览器中
+- 无服务器：不会向任何服务器发送用户数据
+
+## 💝 设计理念
+
+这个应用的灵感来源于对现代人情感表达困境的思考。在快节奏的生活中，我们常常有很多话想说却不敢说，有很多情绪需要宣泄却找不到合适的出口。"呢喃"希望成为这样一个温柔的港湾，让每个人都能安全地表达内心最真实的声音，同时也能感受到来自陌生人的温暖理解。
