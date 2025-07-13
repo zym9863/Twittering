@@ -1,3 +1,5 @@
+# [English Version](README_EN.md) | [中文文档](README.md)
+
 # 呢喃 (Twittering)
 
 一个温柔的情绪分享平台，让每一份不敢说出口的情感都能被看见和理解。
